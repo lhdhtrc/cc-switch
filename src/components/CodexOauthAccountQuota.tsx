@@ -1,4 +1,5 @@
 import React from "react";
+import { useQuotaDisplay } from "@/components/quota/useQuotaDisplay";
 import { useCodexOauthQuotaByAccountId } from "@/lib/query/subscription";
 import { SubscriptionQuotaView } from "@/components/SubscriptionQuotaFooter";
 
@@ -14,23 +15,28 @@ interface CodexOauthAccountQuotaProps {
  */
 const CodexOauthAccountQuota: React.FC<CodexOauthAccountQuotaProps> = ({
   accountId,
+  login,
 }) => {
+  const display = useQuotaDisplay();
   const {
     data: quota,
     isFetching: loading,
     refetch,
+    manualIdle,
   } = useCodexOauthQuotaByAccountId(accountId, {
     enabled: true,
     autoQuery: false,
   });
 
   return (
-    <div data-testid="account-quota">
+    <div data-testid="account-quota" role="group" aria-label={login}>
       <SubscriptionQuotaView
         quota={quota}
         loading={loading}
         refetch={() => void refetch()}
         appIdForExpiredHint="ChatGPT"
+        display={display}
+        idle={manualIdle}
         showUnknownTiers
       />
     </div>

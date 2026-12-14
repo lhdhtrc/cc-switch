@@ -69,7 +69,8 @@ pub async fn fetch_catalog(state: &AppState, id: &str) -> Result<Vec<String>, St
         crate::codex_config::extract_codex_api_key(original.settings_config.get("auth"), text)
             .unwrap_or_default();
     let fetched =
-        super::model_fetch::fetch_models(&base_url, &key, false, None, None, None, None).await?;
+        super::model_fetch::fetch_models(&base_url, &key, false, None, None, None, None, false)
+            .await?;
     let ids: Vec<String> = fetched.into_iter().map(|model| model.id).collect();
     if ids.iter().all(|id| id.trim().is_empty()) {
         return Err("供应商 /models 返回空模型列表，请在供应商编辑中配置模型目录".to_string());

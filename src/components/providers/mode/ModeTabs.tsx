@@ -82,6 +82,7 @@ export function ModeTabs({
         ref={indicator.ref}
         role="group"
         aria-label={t("mode.tabsLabel")}
+        data-tour="mode-tabs"
         className="relative inline-flex h-9 shrink-0 items-center gap-0.5 rounded-[10px] border border-border/50 bg-subtle/80 p-[3px] shadow-sm backdrop-blur-sm"
       >
         <SegmentThumb

@@ -19,7 +19,7 @@ import { useAntigravityOauth } from "./hooks/useAntigravityOauth";
 function AntigravityAccountQuota({ accountId }: { accountId: string }) {
   const { t } = useTranslation();
   const query = useAntigravityOauthQuotaByAccountId(accountId);
-  if (!query.data && query.isPending) {
+  if (!query.manualIdle && !query.data && query.isPending) {
     return (
       <div
         role="status"
@@ -33,6 +33,7 @@ function AntigravityAccountQuota({ accountId }: { accountId: string }) {
   return (
     <SubscriptionQuotaView
       quota={query.data}
+      idle={query.manualIdle}
       loading={query.isFetching}
       refetch={() => void query.refetch()}
       appIdForExpiredHint="Antigravity"

@@ -125,6 +125,7 @@ fn tier(name: String, remaining: Option<f64>, reset: Option<String>) -> Option<Q
         name,
         utilization: (1.0 - remaining.clamp(0.0, 1.0)) * 100.0,
         resets_at: nonempty(reset),
+        pace_window: Default::default(),
         used_value_usd: None,
         max_value_usd: None,
     })

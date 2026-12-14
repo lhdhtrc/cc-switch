@@ -1,5 +1,6 @@
-//! CodeBuddy Code 官方账号的状态与专用命令（列号、删号走授权中心的通用 `auth_*` 命令；
-//! 切号由供应商列表里官方登录卡的「添加」发起，见 [`codebuddy_account_switch_provider`]）。
+//! CodeBuddy 官方账号的状态与专用命令（列号、删号走授权中心的通用 `auth_*` 命令；
+//! 切号由供应商列表里官方登录卡的「添加」发起，见 [`codebuddy_account_switch_provider`]；
+//! 授权中心账号「⋯」里的切号走通用的 `auth_set_default_account`，两边落到同一个 `switch_to`）。
 
 use std::sync::Arc;
 
@@ -87,12 +88,23 @@ pub async fn codebuddy_account_live(
 /// 收录 CodeBuddy 当前登录的账号（已收录就更新副本）。
 #[tauri::command]
 pub async fn codebuddy_account_import_current(
+    app: tauri::AppHandle,
     state: tauri::State<'_, CodebuddyAccountState>,
+    app_state: tauri::State<'_, AppState>,
 ) -> Result<ManagedAuthAccount, String> {
     let account = state.0.import_current().await.map_err(|e| e.to_string())?;
     // 刚收录的就是 CodeBuddy 现在登着的号
     let current = Some(account.id.clone());
-    Ok(map_codebuddy_account(account, current.as_deref()))
+    let mapped = map_codebuddy_account(account, current.as_deref());
+    crate::commands::official_cards_sync::sync_official_cards_and_emit(
+        &app,
+        app_state.inner(),
+        &AppType::Codebuddy,
+        None,
+        true,
+    )
+    .await;
+    Ok(mapped)
 }
 
 /// 登录等待中「重新打开终端」：只再开一个终端，不重置这次登录。

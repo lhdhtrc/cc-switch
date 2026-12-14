@@ -553,7 +553,10 @@ export function CodexAggregationPage({
                                   setBinding(model, v === "auto" ? null : v)
                                 }
                               >
-                                <SelectTrigger className="h-7 w-40 text-xs">
+                                <SelectTrigger
+                                  aria-label={`${model} · ${t("aggregation.colSource", { defaultValue: "来源" })}`}
+                                  className="h-7 w-40 text-xs"
+                                >
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
