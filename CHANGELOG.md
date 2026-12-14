@@ -5,6 +5,25 @@ All notable changes to CC Switch will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [fork-v3.20.21] - 2026-12-14
+
+### 更新内容
+
+- 合入官方 `main` 至 `f89bd58e6` 的 443 个提交，包含 4.0.54 及其后续更新。新增 ZCode、Qoder 支持，并改进官方账号卡片、会话管理和额度显示。
+- Codex 模型列表支持逐行选择 Fast、Lite 和工具模式。各行按实际协议生效，Chat 和 Anthropic 不会误用 Responses 专属选项；重新读取模型目录时保留协议选择。
+- 保留加权聚合、同名模型绑定、隐藏与默认模型、故障转移及自定义界面。兼容上游路由版本检查与 Copilot Auto。
+- 独立 Antigravity 只读配额与官方 agy 登录分开管理。独立账号支持授权中心的“仅手动查询”和“全部刷新”，保留展开式配额卡片。
+
+### 升级前请备份
+
+- 从 fork-v3.20.20 升级时，数据库 schema 从 28 升至 31。请先完全退出 CC Switch，备份 `~/.cc-switch/`、`~/.codex/` 和其他受管理的客户端配置。如需降级，请一并恢复升级前的数据库和配置，不能只换回旧程序。
+- 本 fork 需手动安装。Windows 安装包未做 Authenticode 签名；macOS 安装包采用 ad-hoc 签名，未经公证。请根据系统与芯片架构选择安装包。
+
+### 验证范围
+
+- 合并版本前端 5,339 项、Rust 库 5,665 项、Rust 集成 252 项通过。另有 14 项原有忽略，2 项 IPv6 回环测试因本机 Windows 网络限制未通过，未计入通过数。
+- 类型检查、前端生产构建、格式检查、隔离数据库迁移及快照恢复通过。未对真实账号、用户数据库或各平台安装流程做人工验收。
+
 ## [fork-v3.20.20] - 2026-11-25
 
 ### 更新内容
